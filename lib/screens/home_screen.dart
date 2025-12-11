@@ -47,10 +47,10 @@ class HomeScreen extends StatelessWidget {
           );
         },
       ),
-      floatingActionButton: Consumer<DataProvider>(
-        builder: (context, provider, child) {
+      floatingActionButton: Consumer<AuthProvider>(
+        builder: (context, auth, child) {
           // Solo mostrar si está logueado
-          if (!provider.isUserLogged()) return const SizedBox();
+          if (!auth.isUserLogged) return const SizedBox();
 
           return FloatingActionButton(
             onPressed: () => Navigator.push(

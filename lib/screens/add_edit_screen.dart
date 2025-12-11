@@ -57,7 +57,7 @@ class _AddEditScreenState extends State<AddEditScreen> {
 
     final provider = Provider.of<DataProvider>(context, listen: false);
     final prenda = Prenda(
-      id: isEditing ? widget.prenda!.id : DateTime.now().toString(),
+      id: isEditing ? widget.prenda!.id : '',
       nombre: _nombreController.text,
       marca: _marcaController.text,
       talla: _tallaController.text,

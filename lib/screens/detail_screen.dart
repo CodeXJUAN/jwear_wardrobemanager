@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:treballfinalflutter/providers/auth_provider.dart';
 import '../models/prenda_model.dart';
 import '../providers/data_provider.dart';
 import 'add_edit_screen.dart';
@@ -11,14 +12,14 @@ class DetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isLogged = Provider.of<DataProvider>(context).isUserLogged();
+    final authProvider = Provider.of<AuthProvider>(context);
 
     return Scaffold(
       appBar: AppBar(
         title: Text(prenda.nombre),
         backgroundColor: Colors.black,
         foregroundColor: Colors.white,
-        actions: isLogged
+        actions: authProvider.isUserLogged
             ? [
                 IconButton(
                   icon: const Icon(Icons.edit),

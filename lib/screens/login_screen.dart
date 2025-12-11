@@ -1,7 +1,8 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../providers/data_provider.dart';
-import 'home_screen.dart';
+import 'package:treballfinalflutter/providers/data_provider.dart';
+import 'package:treballfinalflutter/screens/home_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -15,18 +16,27 @@ class _LoginScreenState extends State<LoginScreen> {
   final _passwordController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
 
-  void _handleLogin() {
+  Future<void> _login() async {
     if (_formKey.currentState!.validate()) {
-      // Login simple (usuario: admin, contraseña: 1234)
-      if (_emailController.text == 'admin' &&
-          _passwordController.text == '1234') {
-        Provider.of<DataProvider>(context, listen: false).login();
-        Navigator.of(context).pushReplacement(
-          MaterialPageRoute(builder: (_) => const HomeScreen()),
-        );
-      } else {
+      try {
+        await Provider.of<AuthProvider>(context, listen: false)
+            .signInWithEmail(_emailController.text, _passwordController.text);
+      } on FirebaseAuthException catch (e) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Credenciales incorrectas')),
+          SnackBar(content: Text(e.message ?? 'Error de inicio de sesión')),
+        );
+      }
+    }
+  }
+
+  Future<void> _register() async {
+    if (_formKey.currentState!.validate()) {
+      try {
+        await Provider.of<AuthProvider>(context, listen: false)
+            .signUpWithEmail(_emailController.text, _passwordController.text);
+      } on FirebaseAuthException catch (e) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(e.message ?? 'Error de registro')),
         );
       }
     }
@@ -46,16 +56,17 @@ class _LoginScreenState extends State<LoginScreen> {
                 const Icon(Icons.lock_outline, size: 80, color: Colors.white),
                 const SizedBox(height: 40),
                 const Text(
-                  'Iniciar Sesión',
-                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+                  'Iniciar Sesión o Registrarse',
+                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                  textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 40),
                 TextFormField(
                   controller: _emailController,
                   decoration: const InputDecoration(
-                    labelText: 'Usuario',
+                    labelText: 'Email',
                     border: OutlineInputBorder(),
-                    prefixIcon: Icon(Icons.person),
+                    prefixIcon: Icon(Icons.email),
                   ),
                   validator: (value) =>
                       value!.isEmpty ? 'Campo obligatorio' : null,
@@ -77,18 +88,28 @@ class _LoginScreenState extends State<LoginScreen> {
                   width: double.infinity,
                   height: 50,
                   child: ElevatedButton(
-                    onPressed: _handleLogin,
+                    onPressed: _login,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.white,
                       foregroundColor: Colors.black,
                     ),
-                    child: const Text('Entrar', style: TextStyle(fontSize: 18)),
+                    child: const Text('Iniciar Sesión',
+                        style: TextStyle(fontSize: 18)),
                   ),
                 ),
                 const SizedBox(height: 20),
-                const Text(
-                  'Usuario: admin | Contraseña: 1234',
-                  style: TextStyle(color: Colors.grey, fontSize: 12),
+                SizedBox(
+                  width: double.infinity,
+                  height: 50,
+                  child: ElevatedButton(
+                    onPressed: _register,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.blue,
+                      foregroundColor: Colors.white,
+                    ),
+                    child:
+                        const Text('Registrarse', style: TextStyle(fontSize: 18)),
+                  ),
                 ),
               ],
             ),

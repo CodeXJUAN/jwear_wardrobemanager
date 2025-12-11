@@ -13,7 +13,7 @@ class AppDrawer extends StatelessWidget {
         padding: EdgeInsets.zero,
         children: [
           DrawerHeader(
-            decoration: BoxDecoration(color: Colors.black),
+            decoration: const BoxDecoration(color: Colors.black),
             child: Center(
               child: Image.asset('assets/images/jwear_logo_white.png', height: 60),
             ),

@@ -12,19 +12,17 @@ class Prenda {
   Prenda({
     required this.id,
     required this.nombre,
-    required this.marca,
-    required this.talla,
-    required this.color,
+    this.marca = '',
+    this.talla = '',
+    this.color = '',
     required this.precio,
     required this.stock,
-    required this.descripcion,
+    this.descripcion = '',
     this.imagenUrl = '',
   });
 
-  // Convertir a Map para guardar
   Map<String, dynamic> toMap() {
     return {
-      'id': id,
       'nombre': nombre,
       'marca': marca,
       'talla': talla,
@@ -36,18 +34,19 @@ class Prenda {
     };
   }
 
-  // Crear desde Map al cargar
-  factory Prenda.fromMap(Map<String, dynamic> map) {
+  factory Prenda.fromMap(Map<String, dynamic> map, String id) {
     return Prenda(
-      id: map['id'],
+      id: id,
       nombre: map['nombre'],
-      marca: map['marca'],
-      talla: map['talla'],
-      color: map['color'],
-      precio: map['precio'].toDouble(),
-      stock: map['stock'],
-      descripcion: map['descripcion'],
+      marca: map['marca'] ?? '',
+      talla: map['talla'] ?? '',
+      color: map['color'] ?? '',
+      precio: (map['precio'] as num).toDouble(),
+      stock: (map['stock'] as num).toInt(),
+      descripcion: map['descripcion'] ?? '',
       imagenUrl: map['imagenUrl'] ?? '',
     );
   }
 }
+
+

@@ -1,66 +1,64 @@
-import 'dart:convert';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import '../models/prenda_model.dart';
+import 'package:treballfinalflutter/models/prenda_model.dart';
 
 class DataProvider with ChangeNotifier {
-  static final DataProvider _instance = DataProvider._internal();
-  factory DataProvider() => _instance;
-  DataProvider._internal();
-
-  final List<Prenda> _items = [];
-  bool _isUserLogged = false;
+  final DatabaseReference _database = FirebaseDatabase.instance.ref();
+  List<Prenda> _items = [];
+  User? _user;
 
   List<Prenda> get items => _items;
-  bool isUserLogged() => _isUserLogged;
 
-  // Cargar datos al iniciar
-  Future<void> loadData() async {
-    final prefs = await SharedPreferences.getInstance();
-    final String? data = prefs.getString('prendas');
-    if (data != null) {
-      final List<dynamic> decoded = json.decode(data);
-      _items.clear();
-      _items.addAll(decoded.map((e) => Prenda.fromMap(e)).toList());
+  void updateUser(User? user) {
+    _user = user;
+    if (_user != null) {
+      _listenToData();
+    } else {
+      _items = [];
       notifyListeners();
     }
   }
 
-  // Guardar datos
-  Future<void> _saveData() async {
-    final prefs = await SharedPreferences.getInstance();
-    final String encoded = json.encode(_items.map((e) => e.toMap()).toList());
-    await prefs.setString('prendas', encoded);
-  }
-
-  void addPrenda(Prenda p) {
-    _items.add(p);
-    _saveData();
-    notifyListeners();
-  }
-
-  void removePrenda(String id) {
-    _items.removeWhere((prenda) => prenda.id == id);
-    _saveData();
-    notifyListeners();
-  }
-
-  void updatePrenda(String id, Prenda nueva) {
-    final index = _items.indexWhere((prenda) => prenda.id == id);
-    if (index != -1) {
-      _items[index] = nueva;
-      _saveData();
+  void _listenToData() {
+    _database.child('prendas').onValue.listen((event) {
+      if (event.snapshot.value != null) {
+        final data = Map<String, dynamic>.from(event.snapshot.value as Map);
+        _items = data.entries.map((e) {
+          final prenda = Map<String, dynamic>.from(e.value as Map);
+          return Prenda.fromMap(prenda, e.key);
+        }).toList();
+      } else {
+        _items = [];
+      }
       notifyListeners();
+    });
+  }
+
+  Future<void> addPrenda(Prenda prenda) async {
+    try {
+      final newPrendaRef = _database.child('prendas').push();
+      await newPrendaRef.set(prenda.toMap());
+    } catch (e) {
+      print(e);
     }
   }
 
-  void login() {
-    _isUserLogged = true;
-    notifyListeners();
+  Future<void> updatePrenda(String id, Prenda prenda) async {
+    try {
+      await _database.child('prendas').child(id).update(prenda.toMap());
+    } catch (e) {
+      print(e);
+    }
   }
 
-  void logout() {
-    _isUserLogged = false;
-    notifyListeners();
+  Future<void> removePrenda(String id) async {
+    try {
+      await _database.child('prendas').child(id).remove();
+    } catch (e) {
+      print(e);
+    }
   }
 }
+
+
