@@ -1,0 +1,151 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../models/prenda_model.dart';
+import '../providers/data_provider.dart';
+import 'add_edit_screen.dart';
+
+class DetailScreen extends StatelessWidget {
+  final Prenda prenda;
+
+  const DetailScreen({super.key, required this.prenda});
+
+  @override
+  Widget build(BuildContext context) {
+    final isLogged = Provider.of<DataProvider>(context).isUserLogged();
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(prenda.nombre),
+        backgroundColor: Colors.black,
+        foregroundColor: Colors.white,
+        actions: isLogged
+            ? [
+                IconButton(
+                  icon: const Icon(Icons.edit),
+                  onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => AddEditScreen(prenda: prenda),
+                    ),
+                  ),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.delete),
+                  onPressed: () => _showDeleteDialog(context, prenda),
+                ),
+              ]
+            : null,
+      ),
+      body: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Imagen
+            _buildImageHeader(),
+
+            // Información
+            Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: _buildInfoSection(),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildImageHeader() {
+    return Container(
+      width: double.infinity,
+      height: 300,
+      color: Colors.grey.shade800,
+      child: prenda.imagenUrl.isEmpty
+          ? Icon(Icons.checkroom, size: 120, color: Colors.grey.shade600)
+          : Image.network(prenda.imagenUrl, fit: BoxFit.cover),
+    );
+  }
+
+  Widget _buildInfoSection() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          prenda.nombre,
+          style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          '€${prenda.precio.toStringAsFixed(2)}',
+          style: TextStyle(
+            fontSize: 24,
+            color: Colors.green.shade400,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        const SizedBox(height: 16),
+        _buildDetailRow('Marca', prenda.marca),
+        _buildDetailRow('Talla', prenda.talla),
+        _buildDetailRow('Color', prenda.color),
+        _buildDetailRow('Stock', '${prenda.stock} unidades'),
+        const SizedBox(height: 16),
+        const Text(
+          'Descripción',
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          prenda.descripcion,
+          style: const TextStyle(fontSize: 16, height: 1.5),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildDetailRow(String label, String value) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4.0),
+      child: Row(
+        children: [
+          Text(
+            '$label: ',
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+          ),
+          Text(value, style: const TextStyle(fontSize: 16)),
+        ],
+      ),
+    );
+  }
+
+  void _showDeleteDialog(BuildContext context, Prenda prenda) {
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Confirmar eliminación'),
+        content: const Text(
+          '¿Estás seguro de que quieres eliminar esta prenda?',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: const Text('Cancelar'),
+          ),
+          TextButton(
+            onPressed: () {
+              Provider.of<DataProvider>(
+                context,
+                listen: false,
+              ).removePrenda(prenda.id);
+              Navigator.of(ctx).pop();
+              Navigator.of(context).pop();
+              ScaffoldMessenger.of(
+                context,
+              ).showSnackBar(const SnackBar(content: Text('Prenda eliminada')));
+            },
+            style: TextButton.styleFrom(foregroundColor: Colors.red),
+            child: const Text('Eliminar'),
+          ),
+        ],
+      ),
+    );
+  }
+}

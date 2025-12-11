@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "291412371763",
+    "project_id": "jwear-4fc6d",
+    "storage_bucket": "jwear-4fc6d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:291412371763:android:0a913933610c00e4ed3646",
+        "android_client_info": {
+          "package_name": "com.uvic.dam_tf_202526.jlopez.treballfinalflutter"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "291412371763-ok34adaprhp3tfnri9oe6r5n98rlahe9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBQYZhHDNRliwRAMtxFUYOQti4h8kn9JsM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "291412371763-ok34adaprhp3tfnri9oe6r5n98rlahe9.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
