@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:treballfinalflutter/l10n/app_localizations.dart';
 import 'package:treballfinalflutter/providers/auth_provider.dart';
 import '../models/prenda_model.dart';
 import '../providers/data_provider.dart';
@@ -13,6 +14,7 @@ class DetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final authProvider = Provider.of<AuthProvider>(context);
+    final l = AppLocalizations.of(context)!;
 
     return Scaffold(
       appBar: AppBar(
@@ -32,7 +34,7 @@ class DetailScreen extends StatelessWidget {
                 ),
                 IconButton(
                   icon: const Icon(Icons.delete),
-                  onPressed: () => _showDeleteDialog(context, prenda),
+                  onPressed: () => _showDeleteDialog(context, prenda, l),
                 ),
               ]
             : null,
@@ -47,7 +49,7 @@ class DetailScreen extends StatelessWidget {
             // Información
             Padding(
               padding: const EdgeInsets.all(16.0),
-              child: _buildInfoSection(),
+              child: _buildInfoSection(l),
             ),
           ],
         ),
@@ -62,11 +64,18 @@ class DetailScreen extends StatelessWidget {
       color: Colors.grey.shade800,
       child: prenda.imagenUrl.isEmpty
           ? Icon(Icons.checkroom, size: 120, color: Colors.grey.shade600)
-          : Image.network(prenda.imagenUrl, fit: BoxFit.cover),
+          : Image.network(
+              prenda.imagenUrl,
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) {
+                return Icon(Icons.error,
+                    size: 120, color: Colors.grey.shade600);
+              },
+            ),
     );
   }
 
-  Widget _buildInfoSection() {
+  Widget _buildInfoSection(AppLocalizations l) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -84,14 +93,14 @@ class DetailScreen extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 16),
-        _buildDetailRow('Marca', prenda.marca),
-        _buildDetailRow('Talla', prenda.talla),
-        _buildDetailRow('Color', prenda.color),
-        _buildDetailRow('Stock', '${prenda.stock} unidades'),
+        _buildDetailRow(l.brand, prenda.marca),
+        _buildDetailRow(l.size, prenda.talla),
+        _buildDetailRow(l.color, prenda.color),
+        _buildDetailRow(l.stock, '${prenda.stock} ${l.units}'),
         const SizedBox(height: 16),
-        const Text(
-          'Descripción',
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+        Text(
+          l.description,
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 8),
         Text(
@@ -117,18 +126,17 @@ class DetailScreen extends StatelessWidget {
     );
   }
 
-  void _showDeleteDialog(BuildContext context, Prenda prenda) {
+  void _showDeleteDialog(
+      BuildContext context, Prenda prenda, AppLocalizations l) {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Confirmar eliminación'),
-        content: const Text(
-          '¿Estás seguro de que quieres eliminar esta prenda?',
-        ),
+        title: Text(l.confirmDeletion),
+        content: Text(l.confirmDelete),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Cancelar'),
+            child: Text(l.cancel),
           ),
           TextButton(
             onPressed: () {
@@ -140,10 +148,10 @@ class DetailScreen extends StatelessWidget {
               Navigator.of(context).pop();
               ScaffoldMessenger.of(
                 context,
-              ).showSnackBar(const SnackBar(content: Text('Prenda eliminada')));
+              ).showSnackBar(SnackBar(content: Text(l.itemDeleted)));
             },
             style: TextButton.styleFrom(foregroundColor: Colors.red),
-            child: const Text('Eliminar'),
+            child: Text(l.delete),
           ),
         ],
       ),

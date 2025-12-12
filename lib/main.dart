@@ -1,15 +1,14 @@
-import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:treballfinalflutter/firebase_options.dart';
+import 'package:treballfinalflutter/l10n/app_localizations.dart';
+import 'package:treballfinalflutter/providers/auth_provider.dart';
 import 'package:treballfinalflutter/providers/data_provider.dart';
+import 'package:treballfinalflutter/providers/locale_provider.dart';
+import 'package:treballfinalflutter/screens/splash_screen.dart';
 import 'package:treballfinalflutter/screens/login_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
   runApp(const MyApp());
 }
 
@@ -20,17 +19,31 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (context) => AuthProvider()),
-        ChangeNotifierProxyProvider<AuthProvider, DataProvider>(
-          create: (context) => DataProvider(),
-          update: (context, auth, previousDataProvider) =>
-              previousDataProvider!..updateUser(auth.user),
+        ChangeNotifierProvider(create: (context) => DataProvider()),
+        ChangeNotifierProxyProvider<DataProvider, AuthProvider>(
+          create: (context) => AuthProvider(context.read<DataProvider>()),
+          update: (context, dataProvider, authProvider) {
+            authProvider!.setDataProvider(dataProvider);
+            return authProvider;
+          },
         ),
+        ChangeNotifierProvider(
+            create: (context) => LocaleProvider(const Locale('es'))),
       ],
-      child: MaterialApp(
-        title: 'JWEAR',
-        theme: ThemeData.dark(),
-        home: const SplashScreen(),
+      child: Consumer<LocaleProvider>(
+        builder: (context, localeProvider, child) {
+          return MaterialApp(
+            title: 'JWEAR',
+            theme: ThemeData.dark(),
+            locale: localeProvider.locale,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const SplashScreen(),
+            routes: {
+              '/login': (context) => const LoginScreen(),
+            },
+          );
+        },
       ),
     );
   }

@@ -101,7 +101,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In es, this message translates to:
-  /// **'Mi Armario'**
+  /// **'JWEAR'**
   String get appTitle;
 
   /// No description provided for @login.
@@ -227,7 +227,7 @@ abstract class AppLocalizations {
   /// No description provided for @myName.
   ///
   /// In es, this message translates to:
-  /// **'Tu Nombre Aquí'**
+  /// **'Juan Manuel López Arrieta'**
   String get myName;
 
   /// No description provided for @appRating.
@@ -235,6 +235,138 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Valoración del desarrollo Android'**
   String get appRating;
+
+  /// No description provided for @appName.
+  ///
+  /// In es, this message translates to:
+  /// **'JWEAR - E-commerce App'**
+  String get appName;
+
+  /// No description provided for @appDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta aplicación fue desarrollada como proyecto final para la asignatura de Desarrollo de Aplicaciones Móviles. El desarrollo en Flutter ha sido una experiencia muy enriquecedora que me ha permitido aprender sobre gestión de estado, navegación, persistencia de datos y diseño de interfaces móviles.'**
+  String get appDescription;
+
+  /// No description provided for @start.
+  ///
+  /// In es, this message translates to:
+  /// **'Inicio'**
+  String get start;
+
+  /// No description provided for @logout.
+  ///
+  /// In es, this message translates to:
+  /// **'Cerrar Sesión'**
+  String get logout;
+
+  /// No description provided for @fieldRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Campo obligatorio'**
+  String get fieldRequired;
+
+  /// No description provided for @invalidNumber.
+  ///
+  /// In es, this message translates to:
+  /// **'Número inválido'**
+  String get invalidNumber;
+
+  /// No description provided for @imageUrl.
+  ///
+  /// In es, this message translates to:
+  /// **'URL de la imagen'**
+  String get imageUrl;
+
+  /// No description provided for @itemUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Prenda actualizada'**
+  String get itemUpdated;
+
+  /// No description provided for @itemAdded.
+  ///
+  /// In es, this message translates to:
+  /// **'Prenda añadida'**
+  String get itemAdded;
+
+  /// No description provided for @itemDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Prenda eliminada'**
+  String get itemDeleted;
+
+  /// No description provided for @itemNotFound.
+  ///
+  /// In es, this message translates to:
+  /// **'Prenda no encontrada'**
+  String get itemNotFound;
+
+  /// No description provided for @confirmDeletion.
+  ///
+  /// In es, this message translates to:
+  /// **'Confirmar eliminación'**
+  String get confirmDeletion;
+
+  /// No description provided for @units.
+  ///
+  /// In es, this message translates to:
+  /// **'unidades'**
+  String get units;
+
+  /// No description provided for @loginOrRegister.
+  ///
+  /// In es, this message translates to:
+  /// **'Iniciar Sesión o Registrarse'**
+  String get loginOrRegister;
+
+  /// No description provided for @register.
+  ///
+  /// In es, this message translates to:
+  /// **'Registrarse'**
+  String get register;
+
+  /// No description provided for @flipCamera.
+  ///
+  /// In es, this message translates to:
+  /// **'Girar cámara'**
+  String get flipCamera;
+
+  /// No description provided for @language.
+  ///
+  /// In es, this message translates to:
+  /// **'Idioma'**
+  String get language;
+
+  /// No description provided for @spanish.
+  ///
+  /// In es, this message translates to:
+  /// **'Español'**
+  String get spanish;
+
+  /// No description provided for @catalan.
+  ///
+  /// In es, this message translates to:
+  /// **'Catalán'**
+  String get catalan;
+
+  /// No description provided for @emailInUse.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya existe una cuenta con este correo electrónico.'**
+  String get emailInUse;
+
+  /// No description provided for @invalidCredentials.
+  ///
+  /// In es, this message translates to:
+  /// **'Correo electrónico o contraseña incorrectos.'**
+  String get invalidCredentials;
+
+  /// No description provided for @invalidQrCode.
+  ///
+  /// In es, this message translates to:
+  /// **'Código QR no válido'**
+  String get invalidQrCode;
 }
 
 class _AppLocalizationsDelegate

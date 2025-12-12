@@ -1,6 +1,10 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:provider/provider.dart';
+import 'package:treballfinalflutter/l10n/app_localizations.dart';
+import 'package:treballfinalflutter/models/prenda_model.dart';
+import 'package:treballfinalflutter/screens/add_edit_screen.dart';
 import '../providers/data_provider.dart';
 import 'detail_screen.dart';
 
@@ -22,39 +26,62 @@ class _ScannerScreenState extends State<ScannerScreen> {
     if (barcodes.isEmpty) return;
 
     setState(() => _isProcessing = true);
+    final l = AppLocalizations.of(context)!;
+    final navigator = Navigator.of(context);
+    final scaffoldMessenger = ScaffoldMessenger.of(context);
 
-    final String? code = barcodes.first.rawValue;
+    final String? code = barcodes.first.rawValue?.trim();
     if (code != null) {
-      // Buscar prenda por ID
-      final provider = Provider.of<DataProvider>(context, listen: false);
-      final prenda = provider.items.where((p) => p.id == code).firstOrNull;
-
-      if (prenda != null) {
-        Navigator.of(context).pop();
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (_) => DetailScreen(prenda: prenda)),
-        );
-      } else {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Prenda no encontrada')));
-        setState(() => _isProcessing = false);
+      // Caso 1: El QR parece contener datos JSON para una prenda nueva
+      if (code.startsWith('{') && code.endsWith('}')) {
+        try {
+          final prendaMap = jsonDecode(code) as Map<String, dynamic>;
+          final prenda = Prenda.fromMap(prendaMap, ''); // El ID se generará al guardar
+          
+          navigator.pop();
+          navigator.push(
+            MaterialPageRoute(builder: (_) => AddEditScreen(prenda: prenda)),
+          );
+        } catch (e) {
+          // El QR parecía JSON pero no se pudo decodificar
+          scaffoldMessenger.showSnackBar(SnackBar(content: Text(l.invalidQrCode)));
+          setState(() => _isProcessing = false);
+        }
       }
+      // Caso 2: El QR contiene un ID para buscar una prenda existente
+      else {
+        final provider = Provider.of<DataProvider>(context, listen: false);
+        final prenda = provider.items.where((p) => p.id == code).firstOrNull;
+
+        if (prenda != null) {
+          navigator.pop();
+          navigator.push(
+            MaterialPageRoute(builder: (_) => DetailScreen(prenda: prenda)),
+          );
+        } else {
+          // No era JSON y no se encontró el ID
+          scaffoldMessenger.showSnackBar(SnackBar(content: Text(l.itemNotFound)));
+          setState(() => _isProcessing = false);
+        }
+      }
+    } else {
+      setState(() => _isProcessing = false);
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Escanear QR'),
+        title: Text(l.scanQR),
         backgroundColor: Colors.black,
         foregroundColor: Colors.white,
         actions: [
           IconButton(
             icon: const Icon(Icons.flip_camera_ios),
             onPressed: () => cameraController.switchCamera(),
+            tooltip: l.flipCamera,
           ),
         ],
       ),

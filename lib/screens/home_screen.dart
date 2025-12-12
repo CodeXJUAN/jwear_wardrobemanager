@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:treballfinalflutter/providers/auth_provider.dart';
 import '../providers/data_provider.dart';
 import '../widgets/prenda_card.dart';
 import 'add_edit_screen.dart';
 import 'detail_screen.dart';
 import '../widgets/app_drawer.dart';
 import 'scanner_screen.dart';
+
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});

@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:treballfinalflutter/l10n/app_localizations.dart';
 
 class PersonalScreen extends StatelessWidget {
   const PersonalScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Información Personal'),
+        title: Text(l.personalInfo),
         backgroundColor: Colors.black,
         foregroundColor: Colors.white,
       ),
@@ -24,29 +26,20 @@ class PersonalScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 40),
-
             _buildInfoCard(
               icon: Icons.person,
-              title: 'Nombre',
-              content: 'Juan Manuel López Arrieta',
+              title: l.name,
+              content: l.myName,
             ),
-
             _buildInfoCard(
               icon: Icons.phone_android,
-              title: 'Nombre de la Aplicación',
+              title: l.appName,
               content: 'JWEAR - E-commerce App',
             ),
-
             _buildInfoCard(
               icon: Icons.star,
-              title: 'Valoración del Desarrollo Android',
-              content:
-                  'Esta aplicación fue desarrollada como proyecto final '
-                  'para la asignatura de Desarrollo de Aplicaciones Móviles. '
-                  'El desarrollo en Flutter ha sido una experiencia muy '
-                  'enriquecedora que me ha permitido aprender sobre gestión '
-                  'de estado, navegación, persistencia de datos y diseño de '
-                  'interfaces móviles.',
+              title: l.appRating,
+              content: l.appDescription,
             ),
           ],
         ),

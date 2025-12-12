@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../providers/data_provider.dart';
+import 'package:treballfinalflutter/l10n/app_localizations.dart';
+import 'package:treballfinalflutter/providers/locale_provider.dart';
+
+import '../providers/auth_provider.dart';
 import '../screens/personal_screen.dart';
 
 class AppDrawer extends StatelessWidget {
@@ -8,6 +11,7 @@ class AppDrawer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     return Drawer(
       child: ListView(
         padding: EdgeInsets.zero,
@@ -15,17 +19,18 @@ class AppDrawer extends StatelessWidget {
           DrawerHeader(
             decoration: const BoxDecoration(color: Colors.black),
             child: Center(
-              child: Image.asset('assets/images/jwear_logo_white.png', height: 60),
+              child:
+                  Image.asset('assets/images/jwear_logo_white.png', height: 60),
             ),
           ),
           ListTile(
             leading: const Icon(Icons.home),
-            title: const Text('Inicio'),
+            title: Text(l.start),
             onTap: () => Navigator.pop(context),
           ),
           ListTile(
             leading: const Icon(Icons.person),
-            title: const Text('Información Personal'),
+            title: Text(l.personalInfo),
             onTap: () {
               Navigator.pop(context);
               Navigator.push(
@@ -35,16 +40,45 @@ class AppDrawer extends StatelessWidget {
             },
           ),
           const Divider(),
+          _buildLanguageMenu(context, l),
+          const Divider(),
           ListTile(
             leading: const Icon(Icons.logout),
-            title: const Text('Cerrar Sesión'),
+            title: Text(l.logout),
             onTap: () {
-              Provider.of<DataProvider>(context, listen: false).logout();
-              Navigator.of(context).pushReplacementNamed('/login');
+              Provider.of<AuthProvider>(context, listen: false).signOut();
+              Navigator.of(context)
+                  .pushNamedAndRemoveUntil('/login', (route) => false);
             },
           ),
         ],
       ),
     );
   }
+
+  Widget _buildLanguageMenu(BuildContext context, AppLocalizations l) {
+    return ExpansionTile(
+      leading: const Icon(Icons.language),
+      title: Text(l.language),
+      children: [
+        ListTile(
+          title: Text(l.spanish),
+          onTap: () {
+            Provider.of<LocaleProvider>(context, listen: false)
+                .setLocale(const Locale('es'));
+            Navigator.pop(context);
+          },
+        ),
+        ListTile(
+          title: Text(l.catalan),
+          onTap: () {
+            Provider.of<LocaleProvider>(context, listen: false)
+                .setLocale(const Locale('ca'));
+            Navigator.pop(context);
+          },
+        ),
+      ],
+    );
+  }
 }
+

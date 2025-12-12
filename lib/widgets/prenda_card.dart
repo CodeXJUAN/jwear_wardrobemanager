@@ -17,12 +17,20 @@ class PrendaCard extends StatelessWidget {
         leading: CircleAvatar(
           radius: 30,
           backgroundColor: Colors.grey.shade800,
-          backgroundImage: prenda.imagenUrl.isNotEmpty
-              ? NetworkImage(prenda.imagenUrl)
-              : null,
-          child: prenda.imagenUrl.isEmpty
-              ? const Icon(Icons.checkroom, size: 30, color: Colors.white)
-              : null,
+          child: prenda.imagenUrl.isNotEmpty
+              ? ClipOval(
+                  child: Image.network(
+                    prenda.imagenUrl,
+                    fit: BoxFit.cover,
+                    width: 60,
+                    height: 60,
+                    errorBuilder: (context, error, stackTrace) {
+                      return const Icon(Icons.error,
+                          size: 30, color: Colors.white);
+                    },
+                  ),
+                )
+              : const Icon(Icons.checkroom, size: 30, color: Colors.white),
         ),
         title: Text(
           prenda.nombre,

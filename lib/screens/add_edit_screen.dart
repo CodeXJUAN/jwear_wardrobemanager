@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:treballfinalflutter/l10n/app_localizations.dart';
 import '../models/prenda_model.dart';
 import '../providers/data_provider.dart';
 
@@ -23,7 +24,7 @@ class _AddEditScreenState extends State<AddEditScreen> {
   late TextEditingController _descripcionController;
   late TextEditingController _imagenUrlController;
 
-  bool get isEditing => widget.prenda != null;
+  bool get isEditing => widget.prenda != null && widget.prenda!.id.isNotEmpty;
 
   @override
   void initState() {
@@ -56,6 +57,7 @@ class _AddEditScreenState extends State<AddEditScreen> {
     if (!_formKey.currentState!.validate()) return;
 
     final provider = Provider.of<DataProvider>(context, listen: false);
+    final l = AppLocalizations.of(context)!;
     final prenda = Prenda(
       id: isEditing ? widget.prenda!.id : '',
       nombre: _nombreController.text,
@@ -77,16 +79,17 @@ class _AddEditScreenState extends State<AddEditScreen> {
     Navigator.of(context).pop();
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(isEditing ? 'Prenda actualizada' : 'Prenda añadida'),
+        content: Text(isEditing ? l.itemUpdated : l.itemAdded),
       ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
-        title: Text(isEditing ? 'Editar Prenda' : 'Nueva Prenda'),
+        title: Text(isEditing ? l.editItem : l.addItem),
         backgroundColor: Colors.black,
         foregroundColor: Colors.white,
         actions: [
@@ -100,36 +103,34 @@ class _AddEditScreenState extends State<AddEditScreen> {
           children: [
             _buildTextField(
               controller: _nombreController,
-              label: 'Nombre *',
-              validator: (v) => v!.isEmpty ? 'Campo obligatorio' : null,
+              label: '${l.name} *',
+              validator: (v) => v!.isEmpty ? l.fieldRequired : null,
             ),
-            _buildTextField(controller: _marcaController, label: 'Marca'),
-            _buildTextField(controller: _tallaController, label: 'Talla'),
-            _buildTextField(controller: _colorController, label: 'Color'),
+            _buildTextField(controller: _marcaController, label: l.brand),
+            _buildTextField(controller: _tallaController, label: l.size),
+            _buildTextField(controller: _colorController, label: l.color),
             _buildTextField(
               controller: _precioController,
-              label: 'Precio *',
+              label: '${l.price} *',
               keyboardType: TextInputType.number,
-              validator: (v) => v!.isEmpty || double.tryParse(v) == null
-                  ? 'Número inválido'
-                  : null,
+              validator: (v) =>
+                  v!.isEmpty || double.tryParse(v) == null ? l.invalidNumber : null,
             ),
             _buildTextField(
               controller: _stockController,
-              label: 'Stock *',
+              label: '${l.stock} *',
               keyboardType: TextInputType.number,
-              validator: (v) => v!.isEmpty || int.tryParse(v) == null
-                  ? 'Número inválido'
-                  : null,
+              validator: (v) =>
+                  v!.isEmpty || int.tryParse(v) == null ? l.invalidNumber : null,
             ),
             _buildTextField(
               controller: _descripcionController,
-              label: 'Descripción',
+              label: l.description,
               maxLines: 3,
             ),
             _buildTextField(
               controller: _imagenUrlController,
-              label: 'URL de la imagen',
+              label: l.imageUrl,
             ),
           ],
         ),

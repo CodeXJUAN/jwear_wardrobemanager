@@ -1,7 +1,7 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:treballfinalflutter/providers/data_provider.dart';
+import 'package:treballfinalflutter/l10n/app_localizations.dart';
+import 'package:treballfinalflutter/providers/auth_provider.dart';
 import 'package:treballfinalflutter/screens/home_screen.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -16,14 +16,35 @@ class _LoginScreenState extends State<LoginScreen> {
   final _passwordController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
 
+  String _getErrorMessage(String code, AppLocalizations l) {
+    switch (code) {
+      case 'emailInUse':
+        return l.emailInUse;
+      case 'invalidCredentials':
+        return l.invalidCredentials;
+      default:
+        return code;
+    }
+  }
+
   Future<void> _login() async {
     if (_formKey.currentState!.validate()) {
       try {
         await Provider.of<AuthProvider>(context, listen: false)
             .signInWithEmail(_emailController.text, _passwordController.text);
-      } on FirebaseAuthException catch (e) {
+        if (mounted) {
+          Navigator.pushAndRemoveUntil(
+            context,
+            MaterialPageRoute(builder: (context) => const HomeScreen()),
+            (route) => false,
+          );
+        }
+      } on Exception catch (e) {
+        final l = AppLocalizations.of(context)!;
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(e.message ?? 'Error de inicio de sesión')),
+          SnackBar(
+              content: Text(_getErrorMessage(
+                  e.toString().replaceAll('Exception: ', ''), l))),
         );
       }
     }
@@ -34,9 +55,19 @@ class _LoginScreenState extends State<LoginScreen> {
       try {
         await Provider.of<AuthProvider>(context, listen: false)
             .signUpWithEmail(_emailController.text, _passwordController.text);
-      } on FirebaseAuthException catch (e) {
+        if (mounted) {
+          Navigator.pushAndRemoveUntil(
+            context,
+            MaterialPageRoute(builder: (context) => const HomeScreen()),
+            (route) => false,
+          );
+        }
+      } on Exception catch (e) {
+        final l = AppLocalizations.of(context)!;
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(e.message ?? 'Error de registro')),
+          SnackBar(
+              content: Text(_getErrorMessage(
+                  e.toString().replaceAll('Exception: ', ''), l))),
         );
       }
     }
@@ -44,6 +75,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     return Scaffold(
       body: SafeArea(
         child: Padding(
@@ -55,33 +87,32 @@ class _LoginScreenState extends State<LoginScreen> {
               children: [
                 const Icon(Icons.lock_outline, size: 80, color: Colors.white),
                 const SizedBox(height: 40),
-                const Text(
-                  'Iniciar Sesión o Registrarse',
-                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                Text(
+                  l.loginOrRegister,
+                  style: const TextStyle(
+                      fontSize: 24, fontWeight: FontWeight.bold),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 40),
                 TextFormField(
                   controller: _emailController,
-                  decoration: const InputDecoration(
-                    labelText: 'Email',
-                    border: OutlineInputBorder(),
-                    prefixIcon: Icon(Icons.email),
+                  decoration: InputDecoration(
+                    labelText: l.email,
+                    border: const OutlineInputBorder(),
+                    prefixIcon: const Icon(Icons.email),
                   ),
-                  validator: (value) =>
-                      value!.isEmpty ? 'Campo obligatorio' : null,
+                  validator: (value) => value!.isEmpty ? l.fieldRequired : null,
                 ),
                 const SizedBox(height: 20),
                 TextFormField(
                   controller: _passwordController,
                   obscureText: true,
-                  decoration: const InputDecoration(
-                    labelText: 'Contraseña',
-                    border: OutlineInputBorder(),
-                    prefixIcon: Icon(Icons.lock),
+                  decoration: InputDecoration(
+                    labelText: l.password,
+                    border: const OutlineInputBorder(),
+                    prefixIcon: const Icon(Icons.lock),
                   ),
-                  validator: (value) =>
-                      value!.isEmpty ? 'Campo obligatorio' : null,
+                  validator: (value) => value!.isEmpty ? l.fieldRequired : null,
                 ),
                 const SizedBox(height: 30),
                 SizedBox(
@@ -93,8 +124,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       backgroundColor: Colors.white,
                       foregroundColor: Colors.black,
                     ),
-                    child: const Text('Iniciar Sesión',
-                        style: TextStyle(fontSize: 18)),
+                    child: Text(l.login, style: const TextStyle(fontSize: 18)),
                   ),
                 ),
                 const SizedBox(height: 20),
@@ -108,7 +138,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       foregroundColor: Colors.white,
                     ),
                     child:
-                        const Text('Registrarse', style: TextStyle(fontSize: 18)),
+                        Text(l.register, style: const TextStyle(fontSize: 18)),
                   ),
                 ),
               ],

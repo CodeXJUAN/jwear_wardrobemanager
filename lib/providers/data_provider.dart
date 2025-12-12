@@ -1,64 +1,122 @@
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:firebase_database/firebase_database.dart';
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:treballfinalflutter/models/prenda_model.dart';
+import 'package:treballfinalflutter/models/user_model.dart';
+import 'package:uuid/uuid.dart';
 
 class DataProvider with ChangeNotifier {
-  final DatabaseReference _database = FirebaseDatabase.instance.ref();
   List<Prenda> _items = [];
-  User? _user;
+  List<User> _users = [];
+  File? _jsonFile;
+  bool _initialized = false;
 
   List<Prenda> get items => _items;
 
-  void updateUser(User? user) {
-    _user = user;
-    if (_user != null) {
-      _listenToData();
-    } else {
-      _items = [];
-      notifyListeners();
-    }
+  DataProvider() {
+    _init();
   }
 
-  void _listenToData() {
-    _database.child('prendas').onValue.listen((event) {
-      if (event.snapshot.value != null) {
-        final data = Map<String, dynamic>.from(event.snapshot.value as Map);
-        _items = data.entries.map((e) {
-          final prenda = Map<String, dynamic>.from(e.value as Map);
-          return Prenda.fromMap(prenda, e.key);
-        }).toList();
-      } else {
+  Future<void> _init() async {
+    if (_initialized) return;
+    final directory = await getApplicationDocumentsDirectory();
+    _jsonFile = File('${directory.path}/db.json');
+    if (!await _jsonFile!.exists()) {
+      await _jsonFile!.create();
+      await _jsonFile!.writeAsString(jsonEncode({'prendas': [], 'users': []}));
+    }
+    _initialized = true;
+    await _readData();
+  }
+
+  Future<void> _readData() async {
+    if (!_initialized || _jsonFile == null) return;
+
+    try {
+      final content = await _jsonFile!.readAsString();
+      if (content.isEmpty) {
         _items = [];
+        _users = [];
+      } else {
+        final data = jsonDecode(content) as Map<String, dynamic>;
+        final prendasData = data['prendas'] as List<dynamic>? ?? [];
+        _items = prendasData
+            .map((item) =>
+                Prenda.fromMap(item as Map<String, dynamic>, item['id']))
+            .toList();
+
+        final usersData = data['users'] as List<dynamic>? ?? [];
+        _users =
+            usersData.map((item) => User.fromMap(item as Map<String, dynamic>)).toList();
       }
-      notifyListeners();
-    });
+    } catch (e) {
+      _items = [];
+      _users = [];
+    }
+    notifyListeners();
+  }
+
+  Future<void> _writeData() async {
+    if (_jsonFile == null) return;
+    final data = {
+      'prendas': _items.map((item) => item.toMap()).toList(),
+      'users': _users.map((user) => user.toMap()).toList(),
+    };
+    await _jsonFile!.writeAsString(jsonEncode(data));
   }
 
   Future<void> addPrenda(Prenda prenda) async {
-    try {
-      final newPrendaRef = _database.child('prendas').push();
-      await newPrendaRef.set(prenda.toMap());
-    } catch (e) {
-      print(e);
-    }
+    prenda.id = const Uuid().v4();
+    _items.add(prenda);
+    await _writeData();
+    notifyListeners();
   }
 
   Future<void> updatePrenda(String id, Prenda prenda) async {
-    try {
-      await _database.child('prendas').child(id).update(prenda.toMap());
-    } catch (e) {
-      print(e);
+    final index = _items.indexWhere((item) => item.id == id);
+    if (index != -1) {
+      _items[index] = prenda;
+      await _writeData();
+      notifyListeners();
     }
   }
 
   Future<void> removePrenda(String id) async {
+    _items.removeWhere((item) => item.id == id);
+    await _writeData();
+    notifyListeners();
+  }
+
+  // User management
+  Future<User?> getUserByEmailAndPassword(String email, String password) async {
+    await _readData();
     try {
-      await _database.child('prendas').child(id).remove();
+      return _users.firstWhere(
+          (user) => user.email == email && user.password == password);
     } catch (e) {
-      print(e);
+      return null;
     }
   }
+
+  Future<bool> userExists(String email) async {
+    await _readData();
+    return _users.any((user) => user.email == email);
+  }
+
+  Future<User> addUser(String email, String password) async {
+    final newUser = User(
+      id: const Uuid().v4(),
+      email: email,
+      password: password, // En una aplicación real, esto debería estar hasheado
+    );
+    _users.add(newUser);
+    await _writeData();
+    notifyListeners();
+    return newUser;
+  }
 }
+
 
 
