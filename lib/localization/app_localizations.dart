@@ -6,6 +6,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_ca.dart';
+import 'app_localizations_en.dart';
 import 'app_localizations_es.dart';
 
 // ignore_for_file: type=lint
@@ -18,7 +19,7 @@ import 'app_localizations_es.dart';
 /// `supportedLocales` list. For example:
 ///
 /// ```dart
-/// import 'l10n/app_localizations.dart';
+/// import 'localization/app_localizations.dart';
 ///
 /// return MaterialApp(
 ///   localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -95,6 +96,7 @@ abstract class AppLocalizations {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('ca'),
+    Locale('en'),
     Locale('es'),
   ];
 
@@ -245,7 +247,7 @@ abstract class AppLocalizations {
   /// No description provided for @appDescription.
   ///
   /// In es, this message translates to:
-  /// **'Esta aplicación fue desarrollada como proyecto final para la asignatura de Desarrollo de Aplicaciones Móviles. El desarrollo en Flutter ha sido una experiencia muy enriquecedora que me ha permitido aprender sobre gestión de estado, navegación, persistencia de datos y diseño de interfaces móviles.'**
+  /// **'Esta aplicación fue desarrollada como proyecto final. El desarrollo en Flutter ha sido una experiencia muy enriquecedora que me ha permitido aprender sobre gestión de estado, navegación, persistencia de datos y diseño de interfaces móviles.'**
   String get appDescription;
 
   /// No description provided for @start.
@@ -350,6 +352,12 @@ abstract class AppLocalizations {
   /// **'Catalán'**
   String get catalan;
 
+  /// No description provided for @english.
+  ///
+  /// In es, this message translates to:
+  /// **'Inglés'**
+  String get english;
+
   /// No description provided for @emailInUse.
   ///
   /// In es, this message translates to:
@@ -380,7 +388,7 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['ca', 'es'].contains(locale.languageCode);
+      <String>['ca', 'en', 'es'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -391,6 +399,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   switch (locale.languageCode) {
     case 'ca':
       return AppLocalizationsCa();
+    case 'en':
+      return AppLocalizationsEn();
     case 'es':
       return AppLocalizationsEs();
   }

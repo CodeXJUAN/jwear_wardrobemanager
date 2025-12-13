@@ -82,7 +82,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get appDescription =>
-      'Aquesta aplicació va ser desenvolupada com a projecte final per a l\'assignatura de Desenvolupament d\'Aplicacions Mòbils. El desenvolupament a Flutter ha estat una experiència molt enriquidora que m\'ha permès aprendre sobre gestió d\'estat, navegació, persistència de dades i disseny d\'interfícies mòbils.';
+      'Aquesta aplicació va ser desenvolupada com a projecte final. El desenvolupament a Flutter ha estat una experiència molt enriquidora que m\'ha permès aprendre sobre gestió d\'estat, navegació, persistència de dades i disseny d\'interfícies mòbils.';
 
   @override
   String get start => 'Inici';
@@ -134,6 +134,9 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get catalan => 'Català';
+
+  @override
+  String get english => 'Anglès';
 
   @override
   String get emailInUse =>

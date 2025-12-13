@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:treballfinalflutter/l10n/app_localizations.dart';
+import 'package:treballfinalflutter/localization/app_localizations.dart';
 import '../models/prenda_model.dart';
 import '../providers/data_provider.dart';
 

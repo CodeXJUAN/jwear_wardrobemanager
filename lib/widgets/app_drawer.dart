@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:treballfinalflutter/l10n/app_localizations.dart';
+import 'package:treballfinalflutter/localization/app_localizations.dart';
 import 'package:treballfinalflutter/providers/locale_provider.dart';
 
 import '../providers/auth_provider.dart';
@@ -74,6 +74,14 @@ class AppDrawer extends StatelessWidget {
           onTap: () {
             Provider.of<LocaleProvider>(context, listen: false)
                 .setLocale(const Locale('ca'));
+            Navigator.pop(context);
+          },
+        ),
+        ListTile(
+          title: Text(l.english),
+          onTap: () {
+            Provider.of<LocaleProvider>(context, listen: false)
+                .setLocale(const Locale('en'));
             Navigator.pop(context);
           },
         ),

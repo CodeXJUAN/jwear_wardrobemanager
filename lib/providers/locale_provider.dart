@@ -17,5 +17,6 @@ class LocaleProvider extends ChangeNotifier {
   static const List<Locale> supportedLocales = <Locale>[
     Locale('es'),
     Locale('ca'),
+    Locale('en'),
   ];
 }

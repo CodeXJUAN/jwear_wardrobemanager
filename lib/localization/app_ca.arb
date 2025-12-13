@@ -24,7 +24,7 @@
   "myName": "Juan Manuel López Arrieta",
   "appRating": "Valoració del desenvolupament Android",
   "appName": "JWEAR - E-commerce App",
-  "appDescription": "Aquesta aplicació va ser desenvolupada com a projecte final per a l'assignatura de Desenvolupament d'Aplicacions Mòbils. El desenvolupament a Flutter ha estat una experiència molt enriquidora que m'ha permès aprendre sobre gestió d'estat, navegació, persistència de dades i disseny d'interfícies mòbils.",
+  "appDescription": "Aquesta aplicació va ser desenvolupada com a projecte final. El desenvolupament a Flutter ha estat una experiència molt enriquidora que m'ha permès aprendre sobre gestió d'estat, navegació, persistència de dades i disseny d'interfícies mòbils.",
   "start": "Inici",
   "logout": "Tancar Sessió",
   "fieldRequired": "Camp obligatori",
@@ -42,6 +42,7 @@
   "language": "Idioma",
   "spanish": "Espanyol",
   "catalan": "Català",
+  "english": "Anglès",
   "emailInUse": "Ja existeix un compte amb aquest correu electrònic.",
   "invalidCredentials": "Correu electrònic o contrasenya incorrectes.",
   "invalidQrCode": "Codi QR no vàlid"
