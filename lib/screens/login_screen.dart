@@ -4,6 +4,7 @@ import 'package:treballfinalflutter/localization/app_localizations.dart';
 import 'package:treballfinalflutter/providers/auth_provider.dart';
 import 'package:treballfinalflutter/screens/home_screen.dart';
 
+/// Pantalla de inicio de sesión y registro.
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -16,6 +17,7 @@ class _LoginScreenState extends State<LoginScreen> {
   final _passwordController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
 
+  /// Convierte un código de error en un mensaje localizado.
   String _getErrorMessage(String code, AppLocalizations l) {
     switch (code) {
       case 'emailInUse':
@@ -27,12 +29,14 @@ class _LoginScreenState extends State<LoginScreen> {
     }
   }
 
+  /// Intenta iniciar sesión con las credenciales introducidas.
   Future<void> _login() async {
     if (_formKey.currentState!.validate()) {
       try {
         await Provider.of<AuthProvider>(context, listen: false)
             .signInWithEmail(_emailController.text, _passwordController.text);
         if (mounted) {
+          // Navega a la pantalla principal si el login es correcto.
           Navigator.pushAndRemoveUntil(
             context,
             MaterialPageRoute(builder: (context) => const HomeScreen()),
@@ -41,6 +45,7 @@ class _LoginScreenState extends State<LoginScreen> {
         }
       } on Exception catch (e) {
         final l = AppLocalizations.of(context)!;
+        // Muestra un error si las credenciales son incorrectas.
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
               content: Text(_getErrorMessage(
@@ -50,12 +55,14 @@ class _LoginScreenState extends State<LoginScreen> {
     }
   }
 
+  /// Intenta registrar un nuevo usuario con las credenciales introducidas.
   Future<void> _register() async {
     if (_formKey.currentState!.validate()) {
       try {
         await Provider.of<AuthProvider>(context, listen: false)
             .signUpWithEmail(_emailController.text, _passwordController.text);
         if (mounted) {
+          // Navega a la pantalla principal si el registro es correcto.
           Navigator.pushAndRemoveUntil(
             context,
             MaterialPageRoute(builder: (context) => const HomeScreen()),
@@ -64,6 +71,7 @@ class _LoginScreenState extends State<LoginScreen> {
         }
       } on Exception catch (e) {
         final l = AppLocalizations.of(context)!;
+        // Muestra un error si el email ya está en uso.
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
               content: Text(_getErrorMessage(
@@ -94,6 +102,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 40),
+                // Campo de texto para el email.
                 TextFormField(
                   controller: _emailController,
                   decoration: InputDecoration(
@@ -104,6 +113,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   validator: (value) => value!.isEmpty ? l.fieldRequired : null,
                 ),
                 const SizedBox(height: 20),
+                // Campo de texto para la contraseña.
                 TextFormField(
                   controller: _passwordController,
                   obscureText: true,
@@ -115,6 +125,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   validator: (value) => value!.isEmpty ? l.fieldRequired : null,
                 ),
                 const SizedBox(height: 30),
+                // Botón de inicio de sesión.
                 SizedBox(
                   width: double.infinity,
                   height: 50,
@@ -128,6 +139,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
                 const SizedBox(height: 20),
+                // Botón de registro.
                 SizedBox(
                   width: double.infinity,
                   height: 50,

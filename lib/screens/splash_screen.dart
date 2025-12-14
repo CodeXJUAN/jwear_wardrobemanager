@@ -4,6 +4,7 @@ import 'package:treballfinalflutter/providers/auth_provider.dart';
 import 'package:treballfinalflutter/screens/home_screen.dart';
 import 'package:treballfinalflutter/screens/login_screen.dart';
 
+/// Pantalla de bienvenida (splash screen) que se muestra al iniciar la aplicación.
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
@@ -18,15 +19,17 @@ class _SplashScreenState extends State<SplashScreen> {
     _checkAuthAndNavigate();
   }
 
+  /// Comprueba el estado de autenticación y navega a la pantalla correspondiente.
   Future<void> _checkAuthAndNavigate() async {
-    // Espera 3 segundos
+    // Simula un tiempo de carga para mostrar la splash screen.
     await Future.delayed(const Duration(seconds: 3));
 
-    // Comprueba si el widget sigue montado antes de navegar
+    // Comprueba si el widget sigue montado antes de navegar.
     if (!mounted) return;
 
     final auth = Provider.of<AuthProvider>(context, listen: false);
 
+    // Navega a HomeScreen si el usuario está logueado, sino a LoginScreen.
     if (auth.isUserLogged) {
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(builder: (_) => const HomeScreen()),

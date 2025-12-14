@@ -6,6 +6,7 @@ import '../models/prenda_model.dart';
 import '../providers/data_provider.dart';
 import 'add_edit_screen.dart';
 
+/// Pantalla que muestra los detalles de una prenda específica.
 class DetailScreen extends StatelessWidget {
   final Prenda prenda;
 
@@ -21,6 +22,7 @@ class DetailScreen extends StatelessWidget {
         title: Text(prenda.nombre),
         backgroundColor: Colors.black,
         foregroundColor: Colors.white,
+        // Muestra los botones de editar y eliminar solo si el usuario está logueado.
         actions: authProvider.isUserLogged
             ? [
                 IconButton(
@@ -43,10 +45,7 @@ class DetailScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Imagen
             _buildImageHeader(),
-
-            // Información
             Padding(
               padding: const EdgeInsets.all(16.0),
               child: _buildInfoSection(l),
@@ -57,6 +56,7 @@ class DetailScreen extends StatelessWidget {
     );
   }
 
+  /// Widget para mostrar la imagen de la prenda.
   Widget _buildImageHeader() {
     return Container(
       width: double.infinity,
@@ -75,6 +75,7 @@ class DetailScreen extends StatelessWidget {
     );
   }
 
+  /// Widget para mostrar la información detallada de la prenda.
   Widget _buildInfoSection(AppLocalizations l) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -111,6 +112,7 @@ class DetailScreen extends StatelessWidget {
     );
   }
 
+  /// Widget helper para construir una fila de detalle (etiqueta y valor).
   Widget _buildDetailRow(String label, String value) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4.0),
@@ -126,6 +128,7 @@ class DetailScreen extends StatelessWidget {
     );
   }
 
+  /// Muestra un diálogo de confirmación para eliminar la prenda.
   void _showDeleteDialog(
       BuildContext context, Prenda prenda, AppLocalizations l) {
     showDialog(
@@ -144,8 +147,8 @@ class DetailScreen extends StatelessWidget {
                 context,
                 listen: false,
               ).removePrenda(prenda.id);
-              Navigator.of(ctx).pop();
-              Navigator.of(context).pop();
+              Navigator.of(ctx).pop(); // Cierra el diálogo.
+              Navigator.of(context).pop(); // Vuelve a la pantalla anterior.
               ScaffoldMessenger.of(
                 context,
               ).showSnackBar(SnackBar(content: Text(l.itemDeleted)));

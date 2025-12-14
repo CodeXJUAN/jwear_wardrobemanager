@@ -1,3 +1,4 @@
+/// Modelo para representar una prenda de ropa.
 class Prenda {
   String id;
   String nombre;
@@ -9,6 +10,7 @@ class Prenda {
   String descripcion;
   String imagenUrl;
 
+  /// Constructor para crear una nueva instancia de [Prenda].
   Prenda({
     required this.id,
     required this.nombre,
@@ -21,6 +23,8 @@ class Prenda {
     this.imagenUrl = '',
   });
 
+  /// Convierte la instancia de [Prenda] a un mapa de tipo [String, dynamic].
+  /// Util para serializar el objeto a JSON.
   Map<String, dynamic> toMap() {
     return {
       'id': id,
@@ -35,6 +39,8 @@ class Prenda {
     };
   }
 
+  /// Crea una instancia de [Prenda] a partir de un mapa.
+  /// Util para deserializar el objeto desde JSON.
   factory Prenda.fromMap(Map<String, dynamic> map, String id) {
     return Prenda(
       id: id,

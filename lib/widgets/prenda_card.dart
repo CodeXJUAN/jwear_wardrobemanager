@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/prenda_model.dart';
 
+/// Widget que muestra una tarjeta con la información resumida de una [Prenda].
 class PrendaCard extends StatelessWidget {
   final Prenda prenda;
   final VoidCallback onTap;
@@ -14,6 +15,7 @@ class PrendaCard extends StatelessWidget {
       margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
       child: ListTile(
         contentPadding: const EdgeInsets.all(16),
+        // Imagen de la prenda o icono por defecto.
         leading: CircleAvatar(
           radius: 30,
           backgroundColor: Colors.grey.shade800,
@@ -25,6 +27,7 @@ class PrendaCard extends StatelessWidget {
                     width: 60,
                     height: 60,
                     errorBuilder: (context, error, stackTrace) {
+                      // Muestra un icono de error si la imagen no carga.
                       return const Icon(Icons.error,
                           size: 30, color: Colors.white);
                     },
@@ -32,10 +35,12 @@ class PrendaCard extends StatelessWidget {
                 )
               : const Icon(Icons.checkroom, size: 30, color: Colors.white),
         ),
+        // Nombre de la prenda.
         title: Text(
           prenda.nombre,
           style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
         ),
+        // Detalles adicionales como marca, talla, color y precio.
         subtitle: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -51,6 +56,7 @@ class PrendaCard extends StatelessWidget {
             ),
           ],
         ),
+        // Icono para indicar que se puede pulsar.
         trailing: const Icon(Icons.arrow_forward_ios),
         onTap: onTap,
       ),

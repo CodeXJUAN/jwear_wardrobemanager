@@ -4,8 +4,9 @@ import 'package:treballfinalflutter/localization/app_localizations.dart';
 import '../models/prenda_model.dart';
 import '../providers/data_provider.dart';
 
+/// Pantalla para añadir una nueva prenda o editar una existente.
 class AddEditScreen extends StatefulWidget {
-  final Prenda? prenda;
+  final Prenda? prenda; // La prenda a editar, o null si se está creando una nueva.
 
   const AddEditScreen({super.key, this.prenda});
 
@@ -14,7 +15,9 @@ class AddEditScreen extends StatefulWidget {
 }
 
 class _AddEditScreenState extends State<AddEditScreen> {
-  final _formKey = GlobalKey<FormState>();
+  final _formKey = GlobalKey<FormState>(); // Clave para el formulario.
+
+  // Controladores para los campos de texto del formulario.
   late TextEditingController _nombreController;
   late TextEditingController _marcaController;
   late TextEditingController _tallaController;
@@ -24,12 +27,14 @@ class _AddEditScreenState extends State<AddEditScreen> {
   late TextEditingController _descripcionController;
   late TextEditingController _imagenUrlController;
 
+  /// Determina si la pantalla está en modo de edición.
   bool get isEditing => widget.prenda != null && widget.prenda!.id.isNotEmpty;
 
   @override
   void initState() {
     super.initState();
     final p = widget.prenda;
+    // Inicializa los controladores con los datos de la prenda si se está editando.
     _nombreController = TextEditingController(text: p?.nombre ?? '');
     _marcaController = TextEditingController(text: p?.marca ?? '');
     _tallaController = TextEditingController(text: p?.talla ?? '');
@@ -42,6 +47,7 @@ class _AddEditScreenState extends State<AddEditScreen> {
 
   @override
   void dispose() {
+    // Libera los recursos de los controladores al destruir el widget.
     _nombreController.dispose();
     _marcaController.dispose();
     _tallaController.dispose();
@@ -53,13 +59,14 @@ class _AddEditScreenState extends State<AddEditScreen> {
     super.dispose();
   }
 
+  /// Guarda los datos del formulario (añade o actualiza la prenda).
   void _saveForm() {
-    if (!_formKey.currentState!.validate()) return;
+    if (!_formKey.currentState!.validate()) return; // Valida el formulario.
 
     final provider = Provider.of<DataProvider>(context, listen: false);
     final l = AppLocalizations.of(context)!;
     final prenda = Prenda(
-      id: isEditing ? widget.prenda!.id : '',
+      id: isEditing ? widget.prenda!.id : '', // Mantiene el ID si se edita.
       nombre: _nombreController.text,
       marca: _marcaController.text,
       talla: _tallaController.text,
@@ -76,7 +83,7 @@ class _AddEditScreenState extends State<AddEditScreen> {
       provider.addPrenda(prenda);
     }
 
-    Navigator.of(context).pop();
+    Navigator.of(context).pop(); // Vuelve a la pantalla anterior.
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(isEditing ? l.itemUpdated : l.itemAdded),
@@ -101,6 +108,7 @@ class _AddEditScreenState extends State<AddEditScreen> {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
+            // Campos de texto para los datos de la prenda.
             _buildTextField(
               controller: _nombreController,
               label: '${l.name} *',
@@ -138,6 +146,7 @@ class _AddEditScreenState extends State<AddEditScreen> {
     );
   }
 
+  /// Widget helper para construir un campo de texto del formulario.
   Widget _buildTextField({
     required TextEditingController controller,
     required String label,
