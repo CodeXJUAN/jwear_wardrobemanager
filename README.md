@@ -1,10 +1,10 @@
-# JWEAR - E-commerce App
+# JWEAR - Gestor de Armario
 
-JWEAR es una aplicación de comercio electrónico para la gestión de un inventario de ropa, desarrollada con Flutter como proyecto final. La aplicación permite a los usuarios ver un catálogo de productos y, a los administradores (usuarios registrados), gestionar el inventario.
+JWEAR es una aplicación de que te ayuda a gestionar tu ropa del armario, desarrollada con Flutter como proyecto final. La aplicación permite a los usuarios añadir prendas y que se muestre luego en un listado en el cual luego ellos pueden editar y eliminar las prendas de ropa.
 
 ## Tabla de Contenidos
 
-- [JWEAR - E-commerce App](#jwear---e-commerce-app)
+- [JWEAR - Gestor de Armario](#jwear---e-commerce-app)
   - [Tabla de Contenidos](#tabla-de-contenidos)
   - [Acerca del Proyecto](#acerca-del-proyecto)
   - [Características](#características)
@@ -17,13 +17,13 @@ JWEAR es una aplicación de comercio electrónico para la gestión de un inventa
 
 ## Acerca del Proyecto
 
-Esta aplicación simula una tienda de ropa online donde se pueden listar, ver, crear, editar y eliminar prendas. Incluye un sistema de autenticación de usuarios para proteger las funciones de gestión y un escáner de códigos QR para buscar productos o añadirlos rápidamente. Los datos se persisten localmente en un archivo JSON.
+Esta aplicación simula es un gestor de armario que puede listar, ver, crear, editar y eliminar prendas. Incluye un sistema de autenticación de usuarios para proteger las funciones de gestión y un escáner de códigos QR para buscar productos o añadirlos rápidamente. Los datos se persisten localmente en un archivo JSON.
 
 ## Características
 
-- **Catálogo de Productos**: Visualiza una lista de todas las prendas disponibles.
+- **Listado de Prendas**: Visualiza una lista de todas las prendas disponibles.
 - **Vista de Detalle**: Accede a una pantalla con información detallada de cada prenda.
-- **Gestión de Inventario (CRUD)**: Los usuarios autenticados pueden añadir, editar y eliminar prendas.
+- **Auth Actions**: Los usuarios autenticados pueden añadir, editar y eliminar prendas.
 - **Autenticación de Usuarios**: Sistema de registro e inicio de sesión.
 - **Escáner de Códigos QR**:
     - Escanea un QR con el ID de una prenda para ver sus detalles.
